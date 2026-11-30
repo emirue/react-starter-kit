@@ -23,10 +23,12 @@ const BELOW = {
 }
 // @if tailwind
 
-// Raw colors: any utility with a Tailwind palette color (bg-gray-500, divide-mauve-200, shadow-black/10) and
-// arbitrary color values (text-[#fff], bg-[oklch(...)], text-[color:red]). Colors come from the design tokens
-// in src/index.css. Not covered: named colors in brackets (bg-[red]).
-const RAW_COLOR = String.raw`\b(?:[a-z]+-)+(?:slate|gray|zinc|neutral|stone|mauve|olive|mist|taupe|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|[1-9]00|950)\b|\b(?:[a-z]+-)+(?:white|black)\b|\[(?:[a-z-]+:)?(?:#[0-9a-fA-F]{3,8}|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\()[^\]]*\]|\[color:(?!var\()[^\]]+\]`
+// Raw colors: any utility with a Tailwind palette color (bg-gray-500, divide-mauve-200), a color utility with
+// white or black (shadow-black/10; not font-black, a font weight, or "off-white") and arbitrary color values
+// (text-[#fff], bg-[oklch(...)], text-[color:red]). Colors come from the design tokens in src/index.css.
+// Not covered: named colors in brackets (bg-[red]) and a color that is not first in the brackets
+// (shadow-[0_0_0_1px_rgba(...)]).
+const RAW_COLOR = String.raw`\b(?:[a-z]+-)+(?:slate|gray|zinc|neutral|stone|mauve|olive|mist|taupe|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|[1-9]00|950)\b|(?<![\w-])(?:accent|bg|border(?:-[xytrblse]|-b[se])?|caret|decoration|divide|drop-shadow|fill|from|inset-ring|inset-shadow|mask-(?:[xytrbl]|linear|radial|conic)-(?:from|to)|outline|placeholder|ring(?:-offset)?|scrollbar-(?:thumb|track)|shadow|stroke|text(?:-shadow)?|to|via)-(?:white|black)(?![\w-])|\[(?:[a-z-]+:)?(?:#[0-9a-fA-F]{3,8}|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\()[^\]]*\]|\[color:(?!var\()[^\]]+\]`
 const RAW_COLOR_MESSAGE =
   "Use a design token class from src/index.css (bg-primary, text-muted-foreground, border, ...) instead of a raw color. Raw colors belong in src/shared/ui."
 // @endif

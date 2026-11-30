@@ -262,6 +262,12 @@ export const RAW_COLOR_SAMPLES = [
   "border-black/10",
   "fill-white",
   "from-white",
+  "md:bg-white/50",
+  "!text-white",
+  "border-bs-white",
+  "inset-ring-white",
+  "mask-linear-from-black",
+  "scrollbar-thumb-black",
   "border-t-gray-200",
   "divide-gray-200",
   "outline-red-500",
@@ -297,6 +303,12 @@ export const TOKEN_SAMPLES = [
   "whitespace-nowrap bg-transparent text-current",
   "grid-cols-[1fr_2fr]",
   "#main",
+  // font-black is a font weight; the rest are data, not classes.
+  "md:font-black tracking-tight",
+  "off-white",
+  "black-and-white",
+  "jet-black",
+  "fade-to-black",
 ]
 
 /** Raw color classes in a source file. Generated code uses design tokens only (docs/architecture/frontend-architecture.md). */
