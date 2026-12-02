@@ -1,5 +1,5 @@
 {
-  "note": "GitHub Actions run 45549924656 (commit 0bd0865, 0.1.1), job generate: node scripts/validate.ts --only <scenario>, without --browser. Windows uses the default temp directory (short 8.3 path).",
+  "note": "GitHub Actions run 46842737238 (commit f930611, 0.1.2), job generate: node scripts/validate.ts --only <scenario>, without --browser. Windows uses the default temp directory (short 8.3 path).",
   "runs": [
     {
       "artifact": "validation-macos-latest-minimal",
@@ -17,7 +17,7 @@
               "status": "PASS",
               "command": "create-produx-app minimal --preset minimal --yes",
               "exitCode": 0,
-              "ms": 29167
+              "ms": 26336
             },
             {
               "name": "Type checking passed",
@@ -44,40 +44,40 @@
               "status": "PASS",
               "command": "pnpm run lint  (with src/shared/lib/__canary.ts)",
               "exitCode": 1,
-              "ms": 2755
+              "ms": 2504
             },
             {
               "name": "lint rejects public API bypass (deep import into a page)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/app/__canary.ts)",
               "exitCode": 1,
-              "ms": 2403
+              "ms": 2567
             },
             {
               "name": "lint rejects file outside the layers",
               "status": "PASS",
               "command": "pnpm run lint  (with src/utils/__canary.ts)",
               "exitCode": 1,
-              "ms": 2476
+              "ms": 3155
             },
             {
               "name": "lint passes again without the canaries",
               "status": "PASS",
               "command": "pnpm run lint",
               "exitCode": 0,
-              "ms": 2292
+              "ms": 2650
             }
           ],
-          "date": "2026-11-25"
+          "date": "2026-12-02"
         }
       },
       "environment": {
-        "cli": "0.1.1",
+        "cli": "0.1.2",
         "cliPath": "/Users/runner/work/react-starter-kit/react-starter-kit/dist/index.mjs",
-        "node": "v26.13.1",
+        "node": "v26.14.0",
         "platform": "darwin arm64",
         "pnpm": "11.29.0",
-        "npm": "11.20.0",
+        "npm": "11.21.3",
         "yarn": "1.22.22",
         "bun": "not found",
         "docker": "not found"
@@ -103,7 +103,7 @@
               "status": "PASS",
               "command": "create-produx-app mono-turbo --mode monorepo --app-name web --features +pkg-shared,+pkg-types,+pkg-ui --yes",
               "exitCode": 0,
-              "ms": 53536
+              "ms": 45558
             },
             {
               "name": "Type checking passed",
@@ -150,69 +150,114 @@
               "status": "PASS",
               "command": "pnpm run format:check",
               "exitCode": 0,
-              "ms": 1441
+              "ms": 1658
             },
             {
               "name": "lint rejects upward import (shared -> pages)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/shared/lib/__canary.ts)",
               "exitCode": 1,
-              "ms": 3050
+              "ms": 4053
             },
             {
               "name": "lint rejects public API bypass (deep import into a page)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/app/__canary.ts)",
               "exitCode": 1,
-              "ms": 2529
+              "ms": 3776
             },
             {
               "name": "lint rejects file outside the layers",
               "status": "PASS",
               "command": "pnpm run lint  (with src/utils/__canary.ts)",
               "exitCode": 1,
-              "ms": 3174
+              "ms": 3507
             },
             {
               "name": "lint rejects sibling slice import (pages -> pages)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/pages/examples/ui/__canary.ts)",
               "exitCode": 1,
-              "ms": 2699
+              "ms": 4716
+            },
+            {
+              "name": "lint rejects a raw color class in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.tsx)",
+              "exitCode": 1,
+              "ms": 3815
+            },
+            {
+              "name": "lint rejects a raw color in a template literal",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/app/__canary.ts)",
+              "exitCode": 1,
+              "ms": 3829
+            },
+            {
+              "name": "lint rejects each of 40 raw color forms in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.ts)",
+              "exitCode": 1,
+              "ms": 3980
+            },
+            {
+              "name": "lint accepts design tokens in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.ts)",
+              "exitCode": 0,
+              "ms": 3403
+            },
+            {
+              "name": "lint accepts a raw color class in src/shared/ui",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/shared/ui/__canary.tsx)",
+              "exitCode": 0,
+              "ms": 3331
+            },
+            {
+              "name": "the lint pattern covers every color in the installed tailwindcss/theme.css",
+              "status": "PASS",
+              "detail": "288/288 colors"
+            },
+            {
+              "name": "the lint pattern matches exactly the Tailwind utilities that emit white or black",
+              "status": "PASS",
+              "detail": "103/103 classes"
             },
             {
               "name": "lint passes again without the canaries",
               "status": "PASS",
               "command": "pnpm run lint",
               "exitCode": 0,
-              "ms": 2613
+              "ms": 3391
             },
             {
               "name": "ESLint from the workspace root passes",
               "status": "PASS",
               "command": "node apps/web/node_modules/eslint/bin/eslint.js apps/web  (from the workspace root)",
               "exitCode": 0,
-              "ms": 2166
+              "ms": 2284
             },
             {
               "name": "ESLint from the workspace root rejects an upward import",
               "status": "PASS",
               "command": "node apps/web/node_modules/eslint/bin/eslint.js apps/web  (from the workspace root)  (with src/shared/lib/__canary.ts)",
               "exitCode": 1,
-              "ms": 2112,
-              "detail": "\n/private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/produx-validate-yPezeU/mono-turbo/mono-turbo/apps/web/src/shared/lib/__canary.ts\n  1:8  error  There is no policy allowing dependencies from elements of type \"shared\" to elements of type \"pages\" and captured values: slice=\"counter-example\"  boundaries/dependencies\n\n✖ 1 problem (1 error, 0 warnings)\n"
+              "ms": 2034,
+              "detail": "\n/private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/produx-validate-iUFV5y/mono-turbo/mono-turbo/apps/web/src/shared/lib/__canary.ts\n  1:8  error  There is no policy allowing dependencies from elements of type \"shared\" to elements of type \"pages\" and captured values: slice=\"counter-example\"  boundaries/dependencies\n\n✖ 1 problem (1 error, 0 warnings)\n"
             }
           ],
-          "date": "2026-11-25"
+          "date": "2026-12-02"
         }
       },
       "environment": {
-        "cli": "0.1.1",
+        "cli": "0.1.2",
         "cliPath": "/Users/runner/work/react-starter-kit/react-starter-kit/dist/index.mjs",
-        "node": "v26.13.1",
+        "node": "v26.14.0",
         "platform": "darwin arm64",
         "pnpm": "11.29.0",
-        "npm": "11.20.0",
+        "npm": "11.21.3",
         "yarn": "1.22.22",
         "bun": "not found",
         "docker": "not found"
@@ -232,7 +277,7 @@
               "status": "PASS",
               "command": "create-produx-app standard --yes",
               "exitCode": 0,
-              "ms": 40627
+              "ms": 43333
             },
             {
               "name": "Type checking passed",
@@ -263,54 +308,99 @@
               "status": "PASS",
               "command": "pnpm run format:check",
               "exitCode": 0,
-              "ms": 1344
+              "ms": 1759
             },
             {
               "name": "lint rejects upward import (shared -> pages)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/shared/lib/__canary.ts)",
               "exitCode": 1,
-              "ms": 2803
+              "ms": 3605
             },
             {
               "name": "lint rejects public API bypass (deep import into a page)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/app/__canary.ts)",
               "exitCode": 1,
-              "ms": 2499
+              "ms": 2479
             },
             {
               "name": "lint rejects file outside the layers",
               "status": "PASS",
               "command": "pnpm run lint  (with src/utils/__canary.ts)",
               "exitCode": 1,
-              "ms": 2731
+              "ms": 2837
             },
             {
               "name": "lint rejects sibling slice import (pages -> pages)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/pages/examples/ui/__canary.ts)",
               "exitCode": 1,
-              "ms": 2528
+              "ms": 2473
+            },
+            {
+              "name": "lint rejects a raw color class in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.tsx)",
+              "exitCode": 1,
+              "ms": 2546
+            },
+            {
+              "name": "lint rejects a raw color in a template literal",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/app/__canary.ts)",
+              "exitCode": 1,
+              "ms": 2415
+            },
+            {
+              "name": "lint rejects each of 40 raw color forms in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.ts)",
+              "exitCode": 1,
+              "ms": 2386
+            },
+            {
+              "name": "lint accepts design tokens in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.ts)",
+              "exitCode": 0,
+              "ms": 2595
+            },
+            {
+              "name": "lint accepts a raw color class in src/shared/ui",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/shared/ui/__canary.tsx)",
+              "exitCode": 0,
+              "ms": 2887
+            },
+            {
+              "name": "the lint pattern covers every color in the installed tailwindcss/theme.css",
+              "status": "PASS",
+              "detail": "288/288 colors"
+            },
+            {
+              "name": "the lint pattern matches exactly the Tailwind utilities that emit white or black",
+              "status": "PASS",
+              "detail": "103/103 classes"
             },
             {
               "name": "lint passes again without the canaries",
               "status": "PASS",
               "command": "pnpm run lint",
               "exitCode": 0,
-              "ms": 2228
+              "ms": 2542
             }
           ],
-          "date": "2026-11-25"
+          "date": "2026-12-02"
         }
       },
       "environment": {
-        "cli": "0.1.1",
+        "cli": "0.1.2",
         "cliPath": "/Users/runner/work/react-starter-kit/react-starter-kit/dist/index.mjs",
-        "node": "v26.13.1",
+        "node": "v26.14.0",
         "platform": "darwin arm64",
         "pnpm": "11.29.0",
-        "npm": "11.20.0",
+        "npm": "11.21.3",
         "yarn": "1.22.22",
         "bun": "not found",
         "docker": "not found"
@@ -332,7 +422,7 @@
               "status": "PASS",
               "command": "create-produx-app minimal --preset minimal --yes",
               "exitCode": 0,
-              "ms": 9072
+              "ms": 8698
             },
             {
               "name": "Type checking passed",
@@ -359,35 +449,35 @@
               "status": "PASS",
               "command": "pnpm run lint  (with src/shared/lib/__canary.ts)",
               "exitCode": 1,
-              "ms": 1195
+              "ms": 1056
             },
             {
               "name": "lint rejects public API bypass (deep import into a page)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/app/__canary.ts)",
               "exitCode": 1,
-              "ms": 1190
+              "ms": 1047
             },
             {
               "name": "lint rejects file outside the layers",
               "status": "PASS",
               "command": "pnpm run lint  (with src/utils/__canary.ts)",
               "exitCode": 1,
-              "ms": 1189
+              "ms": 1060
             },
             {
               "name": "lint passes again without the canaries",
               "status": "PASS",
               "command": "pnpm run lint",
               "exitCode": 0,
-              "ms": 1152
+              "ms": 1025
             }
           ],
-          "date": "2026-11-25"
+          "date": "2026-12-02"
         }
       },
       "environment": {
-        "cli": "0.1.1",
+        "cli": "0.1.2",
         "cliPath": "/home/runner/work/react-starter-kit/react-starter-kit/dist/index.mjs",
         "node": "v26.13.1",
         "platform": "linux x64",
@@ -418,7 +508,7 @@
               "status": "PASS",
               "command": "create-produx-app mono-turbo --mode monorepo --app-name web --features +pkg-shared,+pkg-types,+pkg-ui --yes",
               "exitCode": 0,
-              "ms": 36524
+              "ms": 26004
             },
             {
               "name": "Type checking passed",
@@ -465,64 +555,109 @@
               "status": "PASS",
               "command": "pnpm run format:check",
               "exitCode": 0,
-              "ms": 1437
+              "ms": 1090
             },
             {
               "name": "lint rejects upward import (shared -> pages)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/shared/lib/__canary.ts)",
               "exitCode": 1,
-              "ms": 2583
+              "ms": 1995
             },
             {
               "name": "lint rejects public API bypass (deep import into a page)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/app/__canary.ts)",
               "exitCode": 1,
-              "ms": 2593
+              "ms": 2076
             },
             {
               "name": "lint rejects file outside the layers",
               "status": "PASS",
               "command": "pnpm run lint  (with src/utils/__canary.ts)",
               "exitCode": 1,
-              "ms": 2577
+              "ms": 2033
             },
             {
               "name": "lint rejects sibling slice import (pages -> pages)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/pages/examples/ui/__canary.ts)",
               "exitCode": 1,
-              "ms": 2554
+              "ms": 1967
+            },
+            {
+              "name": "lint rejects a raw color class in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.tsx)",
+              "exitCode": 1,
+              "ms": 1971
+            },
+            {
+              "name": "lint rejects a raw color in a template literal",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/app/__canary.ts)",
+              "exitCode": 1,
+              "ms": 1996
+            },
+            {
+              "name": "lint rejects each of 40 raw color forms in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.ts)",
+              "exitCode": 1,
+              "ms": 2006
+            },
+            {
+              "name": "lint accepts design tokens in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.ts)",
+              "exitCode": 0,
+              "ms": 1982
+            },
+            {
+              "name": "lint accepts a raw color class in src/shared/ui",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/shared/ui/__canary.tsx)",
+              "exitCode": 0,
+              "ms": 1988
+            },
+            {
+              "name": "the lint pattern covers every color in the installed tailwindcss/theme.css",
+              "status": "PASS",
+              "detail": "288/288 colors"
+            },
+            {
+              "name": "the lint pattern matches exactly the Tailwind utilities that emit white or black",
+              "status": "PASS",
+              "detail": "103/103 classes"
             },
             {
               "name": "lint passes again without the canaries",
               "status": "PASS",
               "command": "pnpm run lint",
               "exitCode": 0,
-              "ms": 2539
+              "ms": 1966
             },
             {
               "name": "ESLint from the workspace root passes",
               "status": "PASS",
               "command": "node apps/web/node_modules/eslint/bin/eslint.js apps/web  (from the workspace root)",
               "exitCode": 0,
-              "ms": 1984
+              "ms": 1546
             },
             {
               "name": "ESLint from the workspace root rejects an upward import",
               "status": "PASS",
               "command": "node apps/web/node_modules/eslint/bin/eslint.js apps/web  (from the workspace root)  (with src/shared/lib/__canary.ts)",
               "exitCode": 1,
-              "ms": 1974,
-              "detail": "\n/tmp/produx-validate-appEDt/mono-turbo/mono-turbo/apps/web/src/shared/lib/__canary.ts\n  1:8  error  There is no policy allowing dependencies from elements of type \"shared\" to elements of type \"pages\" and captured values: slice=\"counter-example\"  boundaries/dependencies\n\n✖ 1 problem (1 error, 0 warnings)\n"
+              "ms": 1522,
+              "detail": "\n/tmp/produx-validate-QEOfRG/mono-turbo/mono-turbo/apps/web/src/shared/lib/__canary.ts\n  1:8  error  There is no policy allowing dependencies from elements of type \"shared\" to elements of type \"pages\" and captured values: slice=\"counter-example\"  boundaries/dependencies\n\n✖ 1 problem (1 error, 0 warnings)\n"
             }
           ],
-          "date": "2026-11-25"
+          "date": "2026-12-02"
         }
       },
       "environment": {
-        "cli": "0.1.1",
+        "cli": "0.1.2",
         "cliPath": "/home/runner/work/react-starter-kit/react-starter-kit/dist/index.mjs",
         "node": "v26.13.1",
         "platform": "linux x64",
@@ -547,7 +682,7 @@
               "status": "PASS",
               "command": "create-produx-app standard --yes",
               "exitCode": 0,
-              "ms": 17965
+              "ms": 21604
             },
             {
               "name": "Type checking passed",
@@ -578,49 +713,94 @@
               "status": "PASS",
               "command": "pnpm run format:check",
               "exitCode": 0,
-              "ms": 801
+              "ms": 1075
             },
             {
               "name": "lint rejects upward import (shared -> pages)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/shared/lib/__canary.ts)",
               "exitCode": 1,
-              "ms": 1477
+              "ms": 1964
             },
             {
               "name": "lint rejects public API bypass (deep import into a page)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/app/__canary.ts)",
               "exitCode": 1,
-              "ms": 1463
+              "ms": 1939
             },
             {
               "name": "lint rejects file outside the layers",
               "status": "PASS",
               "command": "pnpm run lint  (with src/utils/__canary.ts)",
               "exitCode": 1,
-              "ms": 1448
+              "ms": 1972
             },
             {
               "name": "lint rejects sibling slice import (pages -> pages)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/pages/examples/ui/__canary.ts)",
               "exitCode": 1,
-              "ms": 1458
+              "ms": 1987
+            },
+            {
+              "name": "lint rejects a raw color class in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.tsx)",
+              "exitCode": 1,
+              "ms": 1972
+            },
+            {
+              "name": "lint rejects a raw color in a template literal",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/app/__canary.ts)",
+              "exitCode": 1,
+              "ms": 2004
+            },
+            {
+              "name": "lint rejects each of 40 raw color forms in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.ts)",
+              "exitCode": 1,
+              "ms": 1978
+            },
+            {
+              "name": "lint accepts design tokens in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.ts)",
+              "exitCode": 0,
+              "ms": 1955
+            },
+            {
+              "name": "lint accepts a raw color class in src/shared/ui",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/shared/ui/__canary.tsx)",
+              "exitCode": 0,
+              "ms": 2026
+            },
+            {
+              "name": "the lint pattern covers every color in the installed tailwindcss/theme.css",
+              "status": "PASS",
+              "detail": "288/288 colors"
+            },
+            {
+              "name": "the lint pattern matches exactly the Tailwind utilities that emit white or black",
+              "status": "PASS",
+              "detail": "103/103 classes"
             },
             {
               "name": "lint passes again without the canaries",
               "status": "PASS",
               "command": "pnpm run lint",
               "exitCode": 0,
-              "ms": 1476
+              "ms": 1987
             }
           ],
-          "date": "2026-11-25"
+          "date": "2026-12-02"
         }
       },
       "environment": {
-        "cli": "0.1.1",
+        "cli": "0.1.2",
         "cliPath": "/home/runner/work/react-starter-kit/react-starter-kit/dist/index.mjs",
         "node": "v26.13.1",
         "platform": "linux x64",
@@ -647,7 +827,7 @@
               "status": "PASS",
               "command": "create-produx-app minimal --preset minimal --yes",
               "exitCode": 0,
-              "ms": 22952
+              "ms": 25904
             },
             {
               "name": "Type checking passed",
@@ -674,40 +854,40 @@
               "status": "PASS",
               "command": "pnpm run lint  (with src/shared/lib/__canary.ts)",
               "exitCode": 1,
-              "ms": 1546
+              "ms": 1549
             },
             {
               "name": "lint rejects public API bypass (deep import into a page)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/app/__canary.ts)",
               "exitCode": 1,
-              "ms": 1561
+              "ms": 1530
             },
             {
               "name": "lint rejects file outside the layers",
               "status": "PASS",
               "command": "pnpm run lint  (with src/utils/__canary.ts)",
               "exitCode": 1,
-              "ms": 1534
+              "ms": 1532
             },
             {
               "name": "lint passes again without the canaries",
               "status": "PASS",
               "command": "pnpm run lint",
               "exitCode": 0,
-              "ms": 1517
+              "ms": 1522
             }
           ],
-          "date": "2026-11-25"
+          "date": "2026-12-02"
         }
       },
       "environment": {
-        "cli": "0.1.1",
+        "cli": "0.1.2",
         "cliPath": "D:\\a\\react-starter-kit\\react-starter-kit\\dist\\index.mjs",
-        "node": "v26.13.1",
+        "node": "v26.14.0",
         "platform": "win32 x64",
         "pnpm": "11.29.0",
-        "npm": "11.20.0",
+        "npm": "11.21.3",
         "yarn": "1.22.22",
         "bun": "not found",
         "docker": "Docker version 29.7.2, build a7dcaa6"
@@ -733,7 +913,7 @@
               "status": "PASS",
               "command": "create-produx-app mono-turbo --mode monorepo --app-name web --features +pkg-shared,+pkg-types,+pkg-ui --yes",
               "exitCode": 0,
-              "ms": 78920
+              "ms": 82581
             },
             {
               "name": "Type checking passed",
@@ -780,69 +960,114 @@
               "status": "PASS",
               "command": "pnpm run format:check",
               "exitCode": 0,
-              "ms": 1389
+              "ms": 1360
             },
             {
               "name": "lint rejects upward import (shared -> pages)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/shared/lib/__canary.ts)",
               "exitCode": 1,
-              "ms": 6002
+              "ms": 6459
             },
             {
               "name": "lint rejects public API bypass (deep import into a page)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/app/__canary.ts)",
               "exitCode": 1,
-              "ms": 2951
+              "ms": 2964
             },
             {
               "name": "lint rejects file outside the layers",
               "status": "PASS",
               "command": "pnpm run lint  (with src/utils/__canary.ts)",
               "exitCode": 1,
-              "ms": 2922
+              "ms": 2959
             },
             {
               "name": "lint rejects sibling slice import (pages -> pages)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/pages/examples/ui/__canary.ts)",
               "exitCode": 1,
-              "ms": 2894
+              "ms": 2962
+            },
+            {
+              "name": "lint rejects a raw color class in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.tsx)",
+              "exitCode": 1,
+              "ms": 2927
+            },
+            {
+              "name": "lint rejects a raw color in a template literal",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/app/__canary.ts)",
+              "exitCode": 1,
+              "ms": 2903
+            },
+            {
+              "name": "lint rejects each of 40 raw color forms in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.ts)",
+              "exitCode": 1,
+              "ms": 2942
+            },
+            {
+              "name": "lint accepts design tokens in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.ts)",
+              "exitCode": 0,
+              "ms": 2932
+            },
+            {
+              "name": "lint accepts a raw color class in src/shared/ui",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/shared/ui/__canary.tsx)",
+              "exitCode": 0,
+              "ms": 2981
+            },
+            {
+              "name": "the lint pattern covers every color in the installed tailwindcss/theme.css",
+              "status": "PASS",
+              "detail": "288/288 colors"
+            },
+            {
+              "name": "the lint pattern matches exactly the Tailwind utilities that emit white or black",
+              "status": "PASS",
+              "detail": "103/103 classes"
             },
             {
               "name": "lint passes again without the canaries",
               "status": "PASS",
               "command": "pnpm run lint",
               "exitCode": 0,
-              "ms": 2900
+              "ms": 2891
             },
             {
               "name": "ESLint from the workspace root passes",
               "status": "PASS",
               "command": "node apps\\web\\node_modules\\eslint\\bin\\eslint.js apps\\web  (from the workspace root)",
               "exitCode": 0,
-              "ms": 2361
+              "ms": 2375
             },
             {
               "name": "ESLint from the workspace root rejects an upward import",
               "status": "PASS",
               "command": "node apps\\web\\node_modules\\eslint\\bin\\eslint.js apps\\web  (from the workspace root)  (with src/shared/lib/__canary.ts)",
               "exitCode": 1,
-              "ms": 2338,
-              "detail": "\nC:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\produx-validate-MQyz5Y\\mono-turbo\\mono-turbo\\apps\\web\\src\\shared\\lib\\__canary.ts\n  1:8  error  There is no policy allowing dependencies from elements of type \"shared\" to elements of type \"pages\" and captured values: slice=\"counter-example\"  boundaries/dependencies\n\n✖ 1 problem (1 error, 0 warnings)\n"
+              "ms": 2380,
+              "detail": "\nC:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\produx-validate-L2mBAe\\mono-turbo\\mono-turbo\\apps\\web\\src\\shared\\lib\\__canary.ts\n  1:8  error  There is no policy allowing dependencies from elements of type \"shared\" to elements of type \"pages\" and captured values: slice=\"counter-example\"  boundaries/dependencies\n\n✖ 1 problem (1 error, 0 warnings)\n"
             }
           ],
-          "date": "2026-11-25"
+          "date": "2026-12-02"
         }
       },
       "environment": {
-        "cli": "0.1.1",
+        "cli": "0.1.2",
         "cliPath": "D:\\a\\react-starter-kit\\react-starter-kit\\dist\\index.mjs",
-        "node": "v26.13.1",
+        "node": "v26.14.0",
         "platform": "win32 x64",
         "pnpm": "11.29.0",
-        "npm": "11.20.0",
+        "npm": "11.21.3",
         "yarn": "1.22.22",
         "bun": "not found",
         "docker": "Docker version 29.7.2, build a7dcaa6"
@@ -862,7 +1087,7 @@
               "status": "PASS",
               "command": "create-produx-app standard --yes",
               "exitCode": 0,
-              "ms": 75928
+              "ms": 71598
             },
             {
               "name": "Type checking passed",
@@ -893,54 +1118,99 @@
               "status": "PASS",
               "command": "pnpm run format:check",
               "exitCode": 0,
-              "ms": 881
+              "ms": 1453
             },
             {
               "name": "lint rejects upward import (shared -> pages)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/shared/lib/__canary.ts)",
               "exitCode": 1,
-              "ms": 1831
+              "ms": 3020
             },
             {
               "name": "lint rejects public API bypass (deep import into a page)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/app/__canary.ts)",
               "exitCode": 1,
-              "ms": 1751
+              "ms": 3040
             },
             {
               "name": "lint rejects file outside the layers",
               "status": "PASS",
               "command": "pnpm run lint  (with src/utils/__canary.ts)",
               "exitCode": 1,
-              "ms": 1736
+              "ms": 2982
             },
             {
               "name": "lint rejects sibling slice import (pages -> pages)",
               "status": "PASS",
               "command": "pnpm run lint  (with src/pages/examples/ui/__canary.ts)",
               "exitCode": 1,
-              "ms": 1714
+              "ms": 3055
+            },
+            {
+              "name": "lint rejects a raw color class in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.tsx)",
+              "exitCode": 1,
+              "ms": 3093
+            },
+            {
+              "name": "lint rejects a raw color in a template literal",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/app/__canary.ts)",
+              "exitCode": 1,
+              "ms": 3058
+            },
+            {
+              "name": "lint rejects each of 40 raw color forms in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.ts)",
+              "exitCode": 1,
+              "ms": 2992
+            },
+            {
+              "name": "lint accepts design tokens in a page",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/pages/counter-example/ui/__canary.ts)",
+              "exitCode": 0,
+              "ms": 2976
+            },
+            {
+              "name": "lint accepts a raw color class in src/shared/ui",
+              "status": "PASS",
+              "command": "pnpm run lint  (with src/shared/ui/__canary.tsx)",
+              "exitCode": 0,
+              "ms": 2955
+            },
+            {
+              "name": "the lint pattern covers every color in the installed tailwindcss/theme.css",
+              "status": "PASS",
+              "detail": "288/288 colors"
+            },
+            {
+              "name": "the lint pattern matches exactly the Tailwind utilities that emit white or black",
+              "status": "PASS",
+              "detail": "103/103 classes"
             },
             {
               "name": "lint passes again without the canaries",
               "status": "PASS",
               "command": "pnpm run lint",
               "exitCode": 0,
-              "ms": 1716
+              "ms": 2925
             }
           ],
-          "date": "2026-11-25"
+          "date": "2026-12-02"
         }
       },
       "environment": {
-        "cli": "0.1.1",
+        "cli": "0.1.2",
         "cliPath": "D:\\a\\react-starter-kit\\react-starter-kit\\dist\\index.mjs",
-        "node": "v26.13.1",
+        "node": "v26.14.0",
         "platform": "win32 x64",
         "pnpm": "11.29.0",
-        "npm": "11.20.0",
+        "npm": "11.21.3",
         "yarn": "1.22.22",
         "bun": "not found",
         "docker": "Docker version 29.7.2, build a7dcaa6"
