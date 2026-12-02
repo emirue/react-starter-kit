@@ -1220,6 +1220,7 @@ Context7 quota still exhausted: fast-check from its installed `.d.ts`, Claude Co
 - **Skills**: a project skill named `verify` replaces the bundled `/verify` (docs). A skill directory created during a session was not available to the Skill tool in that session (the bundled skill answered); a new headless session listed the project skill.
 - **REVIEW.md**: read by the managed GitHub Code Review from the base branch, never from the pull request; the local `/code-review` reads `CLAUDE.md`, not `REVIEW.md` (docs).
 - **Sandbox**: off by default; `docker` is documented as incompatible; in bypass-permissions mode a domain outside `allowedDomains` is allowed without a prompt (docs). Not enabled here.
+- **Tailwind CSS 4.3.5** (`dist/lib.d.mts`): `__unstable__loadDesignSystem(css, opts?)` returns a design system whose `getClassList()` gives `[className, meta]` entries; `compile(css, opts?)` returns `build(candidates)`. Unstable by name, so only the harness uses it, against the pinned version. `tailwindcss/index.css` has no `@import`, so neither call needs `loadStylesheet`. Measured: 103 classes end in `-white` or `-black`; 102 emit `--color-white`/`--color-black` (51 prefixes, including `border-bs`, `mask-linear-from` and `scrollbar-thumb`), and `font-black` emits `font-weight`.
 
 ## Selected versions without a dedicated section
 

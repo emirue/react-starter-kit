@@ -10,10 +10,13 @@ All notable changes to this project are documented here. The format follows
 
 - Generated projects with Tailwind CSS and ESLint reject raw colors in `.ts`
   and `.tsx` files outside `src/shared/ui`: any utility with a palette color
-  (`bg-gray-500`, `divide-mauve-200`, `shadow-black/10`) and arbitrary color
-  values (`text-[#fff]`, `bg-[oklch(...)]`). Pages and features keep using the
+  (`bg-gray-500`, `divide-mauve-200`), a color utility with white or black
+  (`shadow-black/10`; not `font-black`, a font weight, or words such as
+  `off-white`) and arbitrary color values (`text-[#fff]`,
+  `bg-[oklch(...)]`). Pages and features keep using the
   design tokens after generation; until now only this repository's validation
-  checked it, once. Named colors in brackets (`bg-[red]`) are not detected.
+  checked it, once. Named colors in brackets (`bg-[red]`) and a color that is
+  not first in the brackets (`shadow-[0_0_0_1px_rgba(...)]`) are not detected.
 
 ### Fixed
 

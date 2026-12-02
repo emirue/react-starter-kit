@@ -326,6 +326,24 @@ async function architectureCanaries(s: Scenario, app: string, log: string): Prom
       status: colors.length > 0 && missed.length === 0 ? "PASS" : "FAIL",
       detail: `${colors.length - missed.length}/${colors.length} colors${missed.length ? `; missed: ${missed.slice(0, 20).join(" ")}` : ""}`,
     })
+
+    // Every utility of the installed Tailwind that ends in -white or -black: the pattern lists the color
+    // utilities, so it must match exactly those that emit a color (not font-black, a font weight).
+    const req = createRequire(join(app, "package.json"))
+    const tw = req("tailwindcss")
+    const twCss = await readFile(req.resolve("tailwindcss/index.css"), "utf8")
+    const names: string[] = (await tw.__unstable__loadDesignSystem(twCss))
+      .getClassList()
+      .map(([name]: [string]) => name)
+      .filter((name: string) => /^[a-z-]+-(?:white|black)$/.test(name))
+    const css: string = (await tw.compile(twCss)).build(names)
+    const emitsColor = (name: string) => new RegExp(String.raw`\.${name}(?![\w-])[^{}]*\{[^}]*--color-(?:white|black)`).test(css)
+    const wrong = pattern ? names.filter((name) => new RegExp(pattern).test(name) !== emitsColor(name)) : names
+    checks.push({
+      name: "the lint pattern matches exactly the Tailwind utilities that emit white or black",
+      status: names.length > 0 && wrong.length === 0 ? "PASS" : "FAIL",
+      detail: `${names.length - wrong.length}/${names.length} classes${wrong.length ? `; wrong: ${wrong.slice(0, 20).join(" ")}` : ""}`,
+    })
   }
   const clean = await exec(s.pm, ["run", "lint"], app, log)
   checks.push({
