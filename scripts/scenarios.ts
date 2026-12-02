@@ -81,7 +81,8 @@ async function existingWorkspace(dir: string, rootScripts: Record<string, string
   await writeJson(join(ws, "package.json"), {
     name: "ws",
     private: true,
-    packageManager: "pnpm@11.13.0",
+    // Not the local version, and not 11.13.0: pnpm 12 refuses to install a project that declares that broken release.
+    packageManager: `pnpm@${versions.pnpm}`,
     scripts: { build: "pnpm -r --if-present run build", ...rootScripts },
   })
   await writeFile(join(ws, "pnpm-workspace.yaml"), "packages:\n  - 'apps/*'\n  - 'packages/*'\n")
