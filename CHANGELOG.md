@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Generated projects in the Standard, Admin, Enterprise and Custom presets
+  compile with the React Compiler: the new `react-compiler` feature installs
+  `babel-plugin-react-compiler`, `@rolldown/plugin-babel` and `@babel/core`
+  and adds `babel({ presets: [reactCompilerPreset()] })` to `vite.config.ts`
+  (the setup from react.dev for `@vitejs/plugin-react` 6). Minimal does not
+  include it. Remove it with `--features -react-compiler`.
+
 ## [0.1.2] - 2026-12-02
 
 ### Added

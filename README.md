@@ -47,6 +47,7 @@ pnpm create produx-app@latest my-app --mode standalone --preset standard --packa
 | TanStack Query + Devtools, Zustand                                                                        |         |         ✓          |   ✓   |     ✓      |
 | React Router 8 (or TanStack Router), Axios (or Fetch) API client                                          |         |         ✓          |   ✓   |     ✓      |
 | React Hook Form + Zod + resolvers                                                                         |         |         ✓          |   ✓   |     ✓      |
+| React Compiler (automatic memoization at build time)                                                      |         |         ✓          |   ✓   |     ✓      |
 | Vitest + React Testing Library, Prettier, CLAUDE.md, AGENTS.md                                            |         |         ✓          |   ✓   |     ✓      |
 | Admin layout: sidebar, header, dashboard, data table (TanStack Table), dialog, toasts                     |         |                    |   ✓   |     ✓      |
 | Orval, MSW, Playwright, Storybook, Docker + Nginx, GitHub Actions, CodeQL, env validation, error boundary |         |                    |       |     ✓      |

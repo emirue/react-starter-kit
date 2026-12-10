@@ -84,6 +84,39 @@ describe("createPlan", () => {
   })
 })
 
+describe("createPlan: React Compiler", () => {
+  const compilerPackages = ["babel-plugin-react-compiler", "@rolldown/plugin-babel", "@babel/core"]
+
+  it.each([
+    ["standard", {}],
+    ["standard with TanStack Router", { router: "tanstack-router" as const }],
+    ["admin", { preset: "admin" as const }],
+    ["enterprise", { preset: "enterprise" as const }],
+  ])("%s runs the compiler through the Vite plugin", async (_name, o) => {
+    const p = await plan(o)
+    const dev = pkgJson(p).devDependencies
+    for (const name of compilerPackages) expect(dev[name], name).toBe((versions as Record<string, string>)[name])
+    const vite = file(p, "vite.config.ts")!
+    expect(vite).toContain('import react, { reactCompilerPreset } from "@vitejs/plugin-react"')
+    expect(vite).toContain('import babel from "@rolldown/plugin-babel"')
+    expect(vite).toContain("babel({ presets: [reactCompilerPreset()] })")
+  })
+
+  it("is not part of minimal", async () => {
+    const p = await plan({ preset: "minimal" })
+    const pkg = pkgJson(p)
+    for (const name of compilerPackages) expect({ ...pkg.dependencies, ...pkg.devDependencies }).not.toHaveProperty(name)
+    expect(file(p, "vite.config.ts")).not.toMatch(/reactCompilerPreset|rolldown\/plugin-babel/)
+  })
+
+  it("can be removed with -react-compiler", async () => {
+    const p = await plan({ features: ["-react-compiler"] })
+    expect(pkgJson(p).devDependencies).not.toHaveProperty("babel-plugin-react-compiler")
+    expect(file(p, "vite.config.ts")).not.toMatch(/reactCompilerPreset|rolldown\/plugin-babel/)
+    expect(file(p, "vite.config.ts")).toContain('import react from "@vitejs/plugin-react"')
+  })
+})
+
 describe("createPlan: static assets", () => {
   it("copies files under public/ byte for byte", async () => {
     const { readFile } = await import("node:fs/promises")

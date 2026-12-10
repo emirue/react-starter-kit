@@ -276,6 +276,13 @@ export const FEATURES: FeatureDef[] = [
     devDependencies: ["prettier-plugin-tailwindcss"],
   },
   {
+    id: "react-compiler",
+    name: "React Compiler",
+    description: "Automatic memoization at build time through the Vite plugin",
+    group: "quality",
+    devDependencies: ["babel-plugin-react-compiler", "@rolldown/plugin-babel", "@babel/core"],
+  },
+  {
     id: "husky",
     name: "Husky",
     description: "Git hooks",
