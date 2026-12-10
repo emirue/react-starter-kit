@@ -26,6 +26,7 @@ const STANDARD = [
   "hookform-resolvers",
   "vitest",
   "testing-library",
+  "react-compiler",
   "eslint",
   "prettier",
   "claude-md",

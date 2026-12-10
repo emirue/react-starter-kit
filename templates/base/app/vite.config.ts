@@ -4,6 +4,9 @@
 import { realpathSync } from "node:fs"
 import { resolve } from "node:path"
 
+// @if react-compiler
+import babel from "@rolldown/plugin-babel"
+// @endif
 // @if storybook
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin"
 // @endif
@@ -13,7 +16,11 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite"
 // @if tailwind
 import tailwindcss from "@tailwindcss/vite"
 // @endif
+// @if react-compiler
+import react, { reactCompilerPreset } from "@vitejs/plugin-react"
+// @else
 import react from "@vitejs/plugin-react"
+// @endif
 // @if storybook
 import { playwright } from "@vitest/browser-playwright"
 // @endif
@@ -33,21 +40,19 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, root, "VITE_")
   return {
     root,
-    // @if tanstack-router
     plugins: [
+      // @if tanstack-router
       tanstackRouter({ target: "react", autoCodeSplitting: true }),
+      // @endif
       react(),
+      // @if react-compiler
+      // The React Compiler memoizes components and hooks at build time (https://react.dev/learn/react-compiler).
+      babel({ presets: [reactCompilerPreset()] }),
+      // @endif
       // @if tailwind
       tailwindcss(),
       // @endif
     ],
-    // @endif
-    // @if !tanstack-router && tailwind
-    plugins: [react(), tailwindcss()],
-    // @endif
-    // @if !tanstack-router && !tailwind
-    plugins: [react()],
-    // @endif
     resolve: {
       alias: {
         "@": resolve(root, "src"),
@@ -108,21 +113,19 @@ export default defineConfig(({ mode }) => {
 // @else
 export default defineConfig({
   root,
-  // @if tanstack-router
   plugins: [
+    // @if tanstack-router
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
+    // @endif
     react(),
+    // @if react-compiler
+    // The React Compiler memoizes components and hooks at build time (https://react.dev/learn/react-compiler).
+    babel({ presets: [reactCompilerPreset()] }),
+    // @endif
     // @if tailwind
     tailwindcss(),
     // @endif
   ],
-  // @endif
-  // @if !tanstack-router && tailwind
-  plugins: [react(), tailwindcss()],
-  // @endif
-  // @if !tanstack-router && !tailwind
-  plugins: [react()],
-  // @endif
   resolve: {
     alias: {
       "@": resolve(root, "src"),

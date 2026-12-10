@@ -2,7 +2,7 @@
 
 Every feature is a declarative module in [`src/core/features.ts`](../src/core/features.ts) plus template files under `templates/features/<id>/`. Selecting a feature adds its packages (exact versions from `src/config/dependency-versions.json`), files and scripts; unselected features add nothing.
 
-There are 39 features. Use the ids with `--features` (for example `--features +playwright,-zustand`).
+There are 40 features. Use the ids with `--features` (for example `--features +playwright,-zustand`).
 
 Rules applied by the resolver:
 
@@ -72,6 +72,7 @@ Rules applied by the resolver:
 | `eslint-query`      | TanStack Query ESLint Plugin | Lint rules for TanStack Query                                           | `@tanstack/eslint-plugin-query@5.108.4`                                                                                                                                                                                                                 | `eslint`, `tanstack-query`          | —      |
 | `prettier`          | Prettier                     | Code formatting                                                         | `prettier@3.10.1`                                                                                                                                                                                                                                       | —                                   | —      |
 | `prettier-tailwind` | Tailwind CSS Prettier Plugin | Sorts Tailwind classes                                                  | `prettier-plugin-tailwindcss@0.8.1`                                                                                                                                                                                                                     | `prettier`, `tailwind`              | —      |
+| `react-compiler`    | React Compiler               | Automatic memoization at build time through the Vite plugin             | `babel-plugin-react-compiler@1.0.0`<br>`@rolldown/plugin-babel@0.3.2`<br>`@babel/core@7.29.17`                                                                                                                                                          | —                                   | —      |
 | `husky`             | Husky                        | Git hooks                                                               | `husky@9.1.7`                                                                                                                                                                                                                                           | —                                   | —      |
 | `lint-staged`       | lint-staged                  | Lint and format staged files in the pre-commit hook                     | `lint-staged@17.6.2`                                                                                                                                                                                                                                    | `husky`, one of `eslint`/`prettier` | —      |
 

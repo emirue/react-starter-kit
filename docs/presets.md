@@ -26,6 +26,7 @@ A production-ready SPA stack (recommended).
 - `hookform-resolvers`
 - `vitest`
 - `testing-library`
+- `react-compiler`
 - `eslint`
 - `prettier`
 - `claude-md`
@@ -49,6 +50,7 @@ Standard plus an admin dashboard layout and data table.
 - `hookform-resolvers`
 - `vitest`
 - `testing-library`
+- `react-compiler`
 - `eslint`
 - `prettier`
 - `claude-md`
@@ -74,6 +76,7 @@ Admin plus Orval, MSW, Playwright, Storybook, Docker, CI and CodeQL.
 - `hookform-resolvers`
 - `vitest`
 - `testing-library`
+- `react-compiler`
 - `eslint`
 - `prettier`
 - `claude-md`
@@ -108,6 +111,7 @@ Start from Standard and pick features yourself.
 - `hookform-resolvers`
 - `vitest`
 - `testing-library`
+- `react-compiler`
 - `eslint`
 - `prettier`
 - `claude-md`
