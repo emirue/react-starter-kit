@@ -221,12 +221,12 @@ Expected-failure scenarios (`expectExit: 1`) assert that the CLI refuses and tha
 | Platform                              | CLI unit/integration tests                                                        | Generated projects                                                              |
 | ------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | macOS 26 (arm64), local               | PASS                                                                              | PASS: full matrix above                                                         |
-| macOS (arm64), GitHub `macos-latest`  | PASS: Node 26 (18 files, 290 tests, 1 skipped)                                    | PASS: minimal, standard, mono-turbo                                             |
-| Linux x64, GitHub `ubuntu-latest`     | PASS: Node 22.22.2 and 26 (18 files, 290 tests, 1 skipped)                        | PASS: minimal, standard, mono-turbo                                             |
+| macOS (arm64), GitHub `macos-latest`  | PASS: Node 26 (18 files, 296 tests, 1 skipped)                                    | PASS: minimal, standard, mono-turbo                                             |
+| Linux x64, GitHub `ubuntu-latest`     | PASS: Node 22.22.2 and 26 (18 files, 296 tests, 1 skipped)                        | PASS: minimal, standard, mono-turbo                                             |
 | Linux arm64, Docker (Debian bookworm) | PASS: Node 22.22.2, on an earlier commit of this branch (235 tests)               | PASS: 9 scenarios with browser checks on Node 22.23.2 and 24.21.0 (table above) |
-| Windows x64, GitHub `windows-latest`  | PASS: Node 26 (18 files, 291 tests, including the Windows-only process-tree test) | PASS: minimal, standard, mono-turbo, from the default short (8.3) temp path     |
+| Windows x64, GitHub `windows-latest`  | PASS: Node 26 (18 files, 297 tests, including the Windows-only process-tree test) | PASS: minimal, standard, mono-turbo, from the default short (8.3) temp path     |
 
-CI: [run 46842737238](https://github.com/emirue/react-starter-kit/actions/runs/46842737238) on commit `f930611` (main after pull request #6, 0.1.2), every job green (13 passed; `versions` skipped); the per-scenario results are in [ci-github-actions.json](validation/ci-github-actions.json) (168/168 checks). CI installs pnpm 11.29.0 (explicit in `ci.yml`), so pnpm 12 is NOT TESTED on Linux and Windows. The CI `generate` job runs without `--browser`, so on Windows and Linux x64 the e2e, Storybook and browser checks are NOT TESTED; on Linux they ran in the Docker runs above.
+CI: [run 48739187686](https://github.com/emirue/react-starter-kit/actions/runs/48739187686) on commit `4df2122` (the head of pull request #9, 0.1.3), every job green (13 passed; `versions` skipped); the per-scenario results are in [ci-github-actions.json](validation/ci-github-actions.json) (168/168 checks). CI installs pnpm 11.29.0 (explicit in `ci.yml`), so pnpm 12 is NOT TESTED on Linux and Windows. The CI `generate` job runs without `--browser`, so on Windows and Linux x64 the e2e, Storybook and browser checks are NOT TESTED; on Linux they ran in the Docker runs above.
 
 ## Security findings
 
