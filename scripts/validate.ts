@@ -448,7 +448,8 @@ async function dockerCheck(s: Scenario, cwd: string, log: string): Promise<Check
   const tag = `produx-validate-${s.name}`
   const context = join(cwd, s.rootPath ?? s.appPath)
   const dockerfile = join(cwd, s.appPath, "Dockerfile")
-  const build = await exec("docker", ["build", "-q", "-f", dockerfile, "-t", tag, context], cwd, log)
+  // Not `-q`: it hides the output of the failing step, and a failure that only happens once needs it (release 0.1.3).
+  const build = await exec("docker", ["build", "--progress=plain", "-f", dockerfile, "-t", tag, context], cwd, log)
   const checks: Check[] = [
     {
       name: "docker build",
